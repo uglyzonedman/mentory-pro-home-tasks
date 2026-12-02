@@ -25,6 +25,7 @@
 | [base-typescript/task3](base-typescript/task3) | Типизированный хук `useSelection`: `UseSelectionResult`, независимые представления — кнопки и выпадающий список |
 | [base-typescript/task4](base-typescript/task4) | Дженерик `groupBy<T>`: группировка курсов и заявок с сохранением типа, проверки через `@ts-expect-error` |
 | [base-typescript/task5](base-typescript/task5) | Дженерик-компонент `Table<T>`: `Column<T>` с типизированным `render`, ключи через `getRowKey`, `emptyText`, проверки через `@ts-expect-error` |
+| [base-typescript/task6](base-typescript/task6) | Utility types: `CourseEdit = Partial<Pick<Course, "title" \| "seats">>`, `CoursePreview`, `applyEdit` с `Readonly`-входом без мутаций, проверки через `@ts-expect-error` |
 
 ## Деплой
 
