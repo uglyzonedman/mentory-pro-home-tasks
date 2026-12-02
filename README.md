@@ -29,6 +29,7 @@
 | [base-typescript/task7](base-typescript/task7) | DTO → модель: type guard `isCourseDto(value: unknown)`, маппер `toCourseModel` в `CourseModel` с `available`, отбрасывание невалидных записей |
 | [base-typescript/task8](base-typescript/task8) | Проверка JSON: `parseCourses(input: unknown)` → `ParseResult` (`{ ok: true, data }` \| `{ ok: false, error }`), ошибка с путём до поля вроде `$[0].title` |
 | [base-typescript/task9](base-typescript/task9) | Форма курса: строковый `CourseDraft`, `validateDraft` → `DraftResult`, наружу уходят `CourseFormValues` с `seats: number`, отмена возвращает черновик к сохранённому |
+| [base-typescript/task10](base-typescript/task10) | Каталог курсов: `parseCourses(unknown)` → `Table<T>` → `CourseForm`, три источника (валидный, пустой, повреждённый), сохранение увеличивает `version` |
 
 ## Деплой
 
