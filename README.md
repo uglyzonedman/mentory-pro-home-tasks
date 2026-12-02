@@ -27,6 +27,7 @@
 | [base-typescript/task5](base-typescript/task5) | Дженерик-компонент `Table<T>`: `Column<T>` с типизированным `render`, ключи через `getRowKey`, `emptyText`, проверки через `@ts-expect-error` |
 | [base-typescript/task6](base-typescript/task6) | Utility types: `CourseEdit = Partial<Pick<Course, "title" \| "seats">>`, `CoursePreview`, `applyEdit` с `Readonly`-входом без мутаций, проверки через `@ts-expect-error` |
 | [base-typescript/task7](base-typescript/task7) | DTO → модель: type guard `isCourseDto(value: unknown)`, маппер `toCourseModel` в `CourseModel` с `available`, отбрасывание невалидных записей |
+| [base-typescript/task8](base-typescript/task8) | Проверка JSON: `parseCourses(input: unknown)` → `ParseResult` (`{ ok: true, data }` \| `{ ok: false, error }`), ошибка с путём до поля вроде `$[0].title` |
 
 ## Деплой
 
