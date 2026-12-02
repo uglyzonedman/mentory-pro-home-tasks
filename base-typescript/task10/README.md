@@ -10,6 +10,8 @@
 - `parseCourses.ts` — `parseCourses(input: unknown): ParseResult`:
   - проверяет каждое поле и уникальность `id`;
   - на ошибке возвращает путь (`$[0].title`) и сообщение.
+- `app.typecheck.tsx` — проверки через `@ts-expect-error`: `unknown` нельзя передать в
+  `CourseTable` (TS2322), `result.data` недоступен без проверки `result.ok` (TS2339).
 - `Table.tsx` — дженерик `Table<T>` с `Column<T>`, `getRowKey` и `emptyText`.
 - `CourseTable` — колонки курса и кнопка «Редактировать».
 - `CourseForm` + `courseDraft.ts`:
