@@ -1,12 +1,15 @@
 // Собирает все домашки вида <раздел>/<задача>/package.json в _site/<раздел>/<задача>/
 // и генерирует _site/index.html со ссылками на них.
 import { execSync } from "node:child_process";
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
 const root = resolve(import.meta.dirname, "..");
 const out = join(root, "_site");
 const repo = "https://github.com/uglyzonedman/mentory-pro-home-tasks";
+const basePath = "/mentory-pro-home-tasks";
+// corepack в CI не должен спрашивать подтверждение на скачивание pnpm
+process.env.COREPACK_ENABLE_DOWNLOAD_PROMPT = "0";
 const skip = new Set([".git", ".github", "node_modules", "scripts", "_site"]);
 
 rmSync(out, { recursive: true, force: true });
@@ -31,15 +34,26 @@ for (const section of dirs(root)) {
     const dest = join(out, section, task);
     console.log(`\n▶ ${section}/${task}`);
 
-    execSync(existsSync(join(dir, "package-lock.json")) ? "npm ci" : "npm install", {
-      cwd: dir,
-      stdio: "inherit",
-    });
-    // build = "tsc -b && vite build", аргументы уходят в vite build
-    execSync(`npm run build -- --base ./ --outDir "${dest}" --emptyOutDir`, {
-      cwd: dir,
-      stdio: "inherit",
-    });
+    const pm = existsSync(join(dir, "pnpm-lock.yaml")) ? "corepack pnpm" : "npm";
+    const install =
+      pm === "npm" ? (existsSync(join(dir, "package-lock.json")) ? "npm ci" : "npm install") : `${pm} install --frozen-lockfile`;
+    execSync(install, { cwd: dir, stdio: "inherit" });
+
+    if (pkg.dependencies?.next) {
+      // Next: статический экспорт в out/ с basePath подпапки (см. next.config.ts)
+      execSync(`${pm} run build`, {
+        cwd: dir,
+        stdio: "inherit",
+        env: { ...process.env, BASE_PATH: `${basePath}/${section}/${task}` },
+      });
+      cpSync(join(dir, "out"), dest, { recursive: true });
+    } else {
+      // Vite: build = "tsc -b && vite build", аргументы уходят в vite build
+      execSync(`npm run build -- --base ./ --outDir "${dest}" --emptyOutDir`, {
+        cwd: dir,
+        stdio: "inherit",
+      });
+    }
 
     const readme = join(dir, "README.md");
     const heading = existsSync(readme) ? readFileSync(readme, "utf8").match(/^#\s+(.+)$/m)?.[1] ?? "" : "";
@@ -53,7 +67,7 @@ for (const section of dirs(root)) {
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
 const sectionTitle = (name) =>
-  ({ "advanced-react": "Advanced React", "base-typescript": "Base TypeScript" })[name] ??
+  ({ "advanced-react": "Advanced React", "base-typescript": "Base TypeScript", "base-nextjs": "Base Next.js" })[name] ??
   name.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" ");
 const plural = (n, [one, few, many]) =>
   n % 10 === 1 && n % 100 !== 11 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? few : many;

@@ -5,7 +5,7 @@
 ## Структура
 
 ```
-<раздел>/<задача>/   ← отдельный Vite-проект
+<раздел>/<задача>/   ← отдельный Vite- или Next.js-проект
 ```
 
 | Задача | Суть |
@@ -30,9 +30,12 @@
 | [base-typescript/task8](base-typescript/task8) | Проверка JSON: `parseCourses(input: unknown)` → `ParseResult` (`{ ok: true, data }` \| `{ ok: false, error }`), ошибка с путём до поля вроде `$[0].title` |
 | [base-typescript/task9](base-typescript/task9) | Форма курса: строковый `CourseDraft`, `validateDraft` → `DraftResult`, наружу уходят `CourseFormValues` с `seats: number`, отмена возвращает черновик к сохранённому |
 | [base-typescript/task10](base-typescript/task10) | Каталог курсов: `parseCourses(unknown)` → `Table<T>` → `CourseForm`, три источника (валидный, пустой, повреждённый), сохранение увеличивает `version` |
+| [base-nextjs/task1](base-nextjs/task1) | App Router: общий `layout` с навигацией и подсветкой активной ссылки, вложенный layout `/catalog`, таблица курсов из JSON |
 
 ## Деплой
 
 При пуше в `main` GitHub Actions запускает `scripts/build-site.mjs`: он собирает каждую
 задачу в `_site/<раздел>/<задача>/` и генерирует главную страницу со ссылками.
-Чтобы добавить домашку — просто создай новую папку `<раздел>/<задача>` с Vite-проектом.
+Next.js-проекты собираются статическим экспортом (`output: "export"`): скрипт передаёт
+`BASE_PATH` с подпапкой на Pages, а `next.config.ts` включает экспорт только при его наличии.
+Чтобы добавить домашку — просто создай новую папку `<раздел>/<задача>` с Vite- или Next.js-проектом.
