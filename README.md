@@ -31,6 +31,7 @@
 | [base-typescript/task9](base-typescript/task9) | Форма курса: строковый `CourseDraft`, `validateDraft` → `DraftResult`, наружу уходят `CourseFormValues` с `seats: number`, отмена возвращает черновик к сохранённому |
 | [base-typescript/task10](base-typescript/task10) | Каталог курсов: `parseCourses(unknown)` → `Table<T>` → `CourseForm`, три источника (валидный, пустой, повреждённый), сохранение увеличивает `version` |
 | [base-nextjs/task1](base-nextjs/task1) | App Router: общий `layout` с навигацией и подсветкой активной ссылки, вложенный layout `/catalog`, таблица курсов из JSON |
+| [base-nextjs/task2](base-nextjs/task2) | Динамический маршрут `/catalog/[id]`: `loading`, `not-found` и `error` для сегмента, загрузчик с задержкой и переключателем ошибки, восстановление через `retry` |
 
 ## Деплой
 

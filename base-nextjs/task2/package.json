@@ -1,5 +1,6 @@
 {
   "name": "task2",
+  "description": "Next.js App Router: динамический маршрут /catalog/[id] с loading, not-found и error boundary, восстановление через retry",
   "version": "0.1.0",
   "private": true,
   "scripts": {
