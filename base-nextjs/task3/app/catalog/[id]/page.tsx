@@ -1,6 +1,11 @@
+import courses from "@/src/consts/courses.json";
 import { getCourse } from "@/src/lib/getCourse";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+
+// Для статического экспорта на GitHub Pages: список страниц курсов известен при сборке.
+export const generateStaticParams = () =>
+  courses.map((course) => ({ id: course.id }));
 
 export default async function CatalogIdPage({
   params,

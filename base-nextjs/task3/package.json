@@ -1,7 +1,6 @@
 {
   "name": "task3",
   "description": "Next.js App Router: фильтр category в searchParams, ссылки Link на курсы, редирект /courses с проверкой returnTo",
-  "githubPages": false,
   "version": "0.1.0",
   "private": true,
   "scripts": {

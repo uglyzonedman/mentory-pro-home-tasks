@@ -31,8 +31,6 @@ for (const section of dirs(root)) {
     if (!existsSync(pkgPath)) continue;
 
     const pkg = JSON.parse(readFileSync(pkgPath, "utf8"));
-    // Задачам с серверной частью (searchParams, редиректы, cookies) статический экспорт не подходит
-    if (pkg.githubPages === false) continue;
     const dest = join(out, section, task);
     console.log(`\n▶ ${section}/${task}`);
 

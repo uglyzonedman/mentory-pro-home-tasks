@@ -32,7 +32,7 @@
 | [base-typescript/task10](base-typescript/task10) | Каталог курсов: `parseCourses(unknown)` → `Table<T>` → `CourseForm`, три источника (валидный, пустой, повреждённый), сохранение увеличивает `version` |
 | [base-nextjs/task1](base-nextjs/task1) | App Router: общий `layout` с навигацией и подсветкой активной ссылки, вложенный layout `/catalog`, таблица курсов из JSON |
 | [base-nextjs/task2](base-nextjs/task2) | Динамический маршрут `/catalog/[id]`: `loading`, `not-found` и `error` для сегмента, загрузчик с задержкой и переключателем ошибки, восстановление через `retry` |
-| [base-nextjs/task3](base-nextjs/task3) | Фильтр `category` в `searchParams`, ссылки `Link` на курсы, старый `/courses` → `/catalog` с проверкой `returnTo`; только локальный запуск |
+| [base-nextjs/task3](base-nextjs/task3) | Фильтр `category` в `searchParams`, ссылки `Link` на курсы, старый `/courses` → `/catalog` с проверкой `returnTo` |
 
 ## Деплой
 
@@ -41,4 +41,3 @@
 Next.js-проекты собираются статическим экспортом (`output: "export"`): скрипт передаёт
 `BASE_PATH` с подпапкой на Pages, а `next.config.ts` включает экспорт только при его наличии.
 Чтобы добавить домашку — просто создай новую папку `<раздел>/<задача>` с Vite- или Next.js-проектом.
-Если задаче нужен сервер, `"githubPages": false` в её `package.json` исключает её из сборки сайта.

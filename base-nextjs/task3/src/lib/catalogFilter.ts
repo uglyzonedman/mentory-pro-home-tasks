@@ -12,6 +12,16 @@ export const parseCategory = (
   value: string | string[] | undefined,
 ): Category | undefined => CATEGORIES.find((category) => category === value);
 
+export const filterCourses = <T extends { category: string }>(
+  courses: T[],
+  value: string | string[] | undefined,
+) => {
+  const category = parseCategory(value);
+  return category
+    ? courses.filter((course) => course.category === category)
+    : courses;
+};
+
 // Меняет только category (без неё — удаляет), остальные параметры URL сохраняет.
 export const getCatalogHref = (
   searchParams: CatalogSearchParams,

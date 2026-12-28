@@ -5,12 +5,14 @@
 
 ## Что внутри
 
-- `app/catalog/page.tsx` — серверная страница: читает `searchParams` и фильтрует курсы.
+- `app/catalog/page.server.tsx` — серверная страница: читает `searchParams` и фильтрует курсы.
 - `src/lib/catalogFilter.ts` — проверка `category` и сборка ссылок с сохранением остальных параметров.
 - `src/components/CategoryFilter.tsx` — ссылки-фильтры и «Сбросить фильтр».
 - `src/components/CourseCatalog.tsx` — поиск по названию и таблица со ссылками `Link` на курсы.
-- `app/courses/route.ts` — редирект со старого адреса.
+- `app/courses/route.server.ts` — редирект со старого адреса.
 - `src/lib/getSafeReturnTo.ts` — пропускает в `returnTo` только локальный путь.
+- `app/catalog/page.static.tsx`, `app/courses/page.static.tsx` — клиентские варианты для GitHub Pages.
+- `next.config.ts` — через `pageExtensions` берёт `*.server` или, при заданном `BASE_PATH`, `*.static`.
 
 ## Что проверяем
 
@@ -38,5 +40,5 @@ pnpm build
 pnpm start --hostname 127.0.0.1
 ```
 
-Фильтр и редирект работают на сервере, поэтому на GitHub Pages задача не публикуется
-(`"githubPages": false` в `package.json`).
+Основное решение серверное, проверять его нужно этими командами. На GitHub Pages сервера
+нет: там демо, где фильтр и переход с `/courses` выполняет клиент.
