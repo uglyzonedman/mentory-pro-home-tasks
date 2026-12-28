@@ -33,6 +33,7 @@
 | [base-nextjs/task1](base-nextjs/task1) | App Router: общий `layout` с навигацией и подсветкой активной ссылки, вложенный layout `/catalog`, таблица курсов из JSON |
 | [base-nextjs/task2](base-nextjs/task2) | Динамический маршрут `/catalog/[id]`: `loading`, `not-found` и `error` для сегмента, загрузчик с задержкой и переключателем ошибки, восстановление через `retry` |
 | [base-nextjs/task3](base-nextjs/task3) | Фильтр `category` в `searchParams`, ссылки `Link` на курсы, старый `/courses` → `/catalog` с проверкой `returnTo` |
+| [base-nextjs/task4](base-nextjs/task4) | Метаданные: общий `title.template` и `description`, `generateMetadata` с названием курса, `not-found` для неизвестного id |
 
 ## Деплой
 
